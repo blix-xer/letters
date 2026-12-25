@@ -19,7 +19,13 @@ app.use(express.json({ limit: "2kb", strict: true }));
 app.use(express.static(path.join(__dirname, "public"), {
   extensions: ["html"],
   etag: true,
-  maxAge: process.env.NODE_ENV === "production" ? "1h" : 0
+  maxAge: process.env.NODE_ENV === "production" ? "1h" : 0,
+  setHeaders: (res, filePath) => {
+    // Revalidate HTML and SVG so visitors don't keep seeing an older page or artwork.
+    if (/\\.(?:html|svg)$/i.test(filePath)) {
+      res.setHeader("Cache-Control", "no-cache, must-revalidate");
+    }
+  }
 }));
 
 app.post("/api/response", async (req, res) => {
