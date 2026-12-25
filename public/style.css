@@ -21,3 +21,17 @@
 .final-card.revealed{opacity:1;transform:translateY(0)}
 .privacy-note{font-size:.68rem!important;font-weight:400!important;color:#bd96a8!important;max-width:340px;margin:18px auto 0!important;line-height:1.5}
 @media(prefers-reduced-motion:reduce){.book-cover,.book-page-right,.final-card{animation:none!important;transition:none!important}}
+
+/* Reference-inspired final artwork with live, accessible choice controls */
+.final-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px 0 28px}
+.final-art{position:relative;width:min(100%,640px);margin:0 auto;opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
+.final-art.revealed{opacity:1;transform:translateY(0);pointer-events:auto}
+.final-art img{display:block;width:100%;height:auto}
+.art-choice{position:absolute;top:59.76%;height:3.84%;padding:0;border:0;background:transparent;border-radius:999px;cursor:pointer}
+.art-yes{left:38.02%;width:11.67%}
+.art-no{left:51.15%;width:10.84%}
+.art-choice:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.art-choice:disabled{cursor:default;opacity:.65}
+.final-screen .response{position:absolute;top:65.2%;left:8%;width:84%;text-align:center;color:#f8eaf0;font-size:.82rem;text-shadow:0 1px 5px #210a17;min-height:22px}
+.final-screen .privacy-note{max-width:340px;text-align:center;font-size:.68rem;color:#bd96a8;line-height:1.5;margin:4px 18px 0}
+@media(prefers-reduced-motion:reduce){.final-art{transition:none}}
