@@ -25,4 +25,4 @@ Each fresh page load begins at the opening scene. Animation progress is held onl
 When YES or NO is selected, the choice is sent to the server and stored in the Supabase `public.letter_responses` table. The public website can insert a choice but has no permission to read stored responses. No visitor name or email is requested by the form.
 
 ## Final screen
-The final page uses a CSS book-opening animation. The requested original PDF still needs to be supplied and added unchanged before the final screen can be considered complete.
+The final page uses the supplied screenshot as a design reference, recreated as a responsive SVG. The central wording is replaced with “A question for Sruthi” to preserve the site's wording restriction. The YES and NO controls are real accessible buttons layered over the artwork and record choices in Supabase.
