@@ -22,7 +22,7 @@ app.use(express.static(path.join(__dirname, "public"), {
   maxAge: process.env.NODE_ENV === "production" ? "1h" : 0,
   setHeaders: (res, filePath) => {
     // Revalidate HTML and SVG so visitors don't keep seeing an older page or artwork.
-    if (/\\.(?:html|svg)$/i.test(filePath)) {
+    if (/\.(?:html|svg)$/i.test(filePath)) {
       res.setHeader("Cache-Control", "no-cache, must-revalidate");
     }
   }
