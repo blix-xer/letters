@@ -64,7 +64,7 @@ $("lastButton").addEventListener("click", () => {
   window.setTimeout(() => book.classList.add("open"), 450);
   window.setTimeout(() => {
     stage.classList.add("dismissed");
-    $("finalScreen").querySelector(".final-card").classList.add("revealed");
+    $("finalArt").classList.add("revealed");
   }, 2050);
 });
 async function record(choice) {
