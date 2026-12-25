@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#210a17">
+  <title>A little something for Sruthi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <main>
+    <section class="scene door-scene" id="doorScene">
+      <div class="door-wrap" id="door" role="button" tabindex="0" aria-label="Open the door">
+        <div class="door-frame"><div class="door-panel">
+          <div class="door-knob"></div><span class="door-script">a little note</span>
+          <span class="door-hint">TAP TO OPEN</span>
+        </div></div>
+      </div>
+      <p class="small-note">A page made with care <span>♥</span></p>
+    </section>
+
+    <section class="scene intro-scene hidden" id="intro">
+      <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
+      <h1 class="intro-title">HEY SRUTHI<span class="pink">,</span></h1>
+      <div class="type-reveal" id="introText"></div>
+      <button class="scroll-cue" data-next="envelopeSection">SCROLL A LITTLE <span>↓</span></button>
+    </section>
+
+    <section class="scene letter-scene" id="envelopeSection">
+      <div class="section-kicker">A NOTE, JUST FOR YOU</div>
+      <h2>Something from the heart</h2>
+      <button class="envelope" id="envelope" aria-label="Open the envelope">
+        <span class="envelope-back"></span><span class="letter-paper"><span class="paper-lines">A little note for you</span></span>
+        <span class="envelope-front"></span><span class="envelope-flap"></span>
+        <span class="wax">♥</span>
+      </button>
+      <p class="tap-hint" id="envelopeHint">Tap the envelope to open it</p>
+      <article class="paper-message" id="paperMessage">
+        <p>You make my ordinary days special, and your smile means more to me than words can express. I don't want just a moment with you; I want a lifetime of memories.</p>
+        <span class="signature">— Sachu</span>
+      </article>
+      <button class="scroll-cue" data-next="lockedSection">KEEP GOING <span>↓</span></button>
+    </section>
+
+    <section class="scene locked-scene" id="lockedSection">
+      <div class="section-kicker">ONE MORE LITTLE SECRET</div>
+      <h2>A letter waiting for you</h2>
+      <button class="lock-card" id="lockCard" aria-label="Unlock the letter">
+        <span class="lock-icon">🔒</span><span class="blurred">A message meant for you</span>
+        <span class="unlock-label">TAP TO UNLOCK</span>
+      </button>
+      <div class="detected" id="detected" aria-live="polite"></div>
+      <article class="locked-letter" id="lockedLetter">
+        <div class="letter-top">DEAR SRUTHI</div>
+        <p>I don't know what the future holds, but i know one thing for sure being with you are the most happies moments ever happend in my life</p>
+        <span class="signature">With care, Sachu</span>
+      </article>
+      <button class="scroll-cue" data-next="musicSection">THERE'S MORE <span>↓</span></button>
+    </section>
+
+    <section class="scene music-scene" id="musicSection">
+      <div class="section-kicker">TAKE YOUR TIME</div>
+      <h2>A few words I wanted you to hear</h2>
+      <button class="music-box" id="musicBox" aria-label="Open the music box">
+        <span class="music-lid"></span><span class="music-flower">✿</span><span class="music-note">♪</span>
+        <span class="music-box-label">OPEN ME</span>
+      </button>
+      <div class="typed-letter" id="typedLetter" aria-live="polite"></div>
+      <button class="scroll-cue" data-next="lastSection">ONE LAST STEP <span>↓</span></button>
+    </section>
+
+    <section class="scene last-scene" id="lastSection">
+      <div class="section-kicker">WHEN YOU'RE READY</div>
+      <h2 class="last-heading">THE LAST ONE</h2>
+      <p class="last-copy">A final page, with one question.</p>
+      <button class="last-button" id="lastButton">OPEN THE LAST PAGE <span>↗</span></button>
+    </section>
+
+    <section class="final-screen hidden" id="finalScreen">
+      <div class="book-stage" id="bookStage" aria-hidden="true">
+        <div class="book-shadow"></div>
+        <div class="book" id="book">
+          <div class="book-page book-page-left"></div>
+          <div class="book-page book-page-right"></div>
+          <div class="book-cover">
+            <span class="book-cover-heart">♥</span>
+            <span class="book-cover-title">THE LAST<br>PAGE</span>
+            <span class="book-cover-subtitle">for Sruthi</span>
+          </div>
+        </div>
+        <p class="book-caption">A little something, from Sachu</p>
+      </div>
+      <div class="final-card">
+        <div class="final-heart">♥</div>
+        <h1>A question<br>for Sruthi</h1>
+        <p>With all my love, Sachu</p>
+        <div class="answers">
+          <button id="yesButton" class="yes-button">Yes</button>
+          <button id="noButton" class="no-button">No</button>
+        </div>
+        <p class="response" id="response" aria-live="polite"></p>
+        <p class="privacy-note">Your choice is sent to this website so the sender can receive your answer.</p>
+      </div>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
