@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1486" role="img" aria-labelledby="title desc">
+<title id="title">A question for Sruthi</title><desc id="desc">A dark burgundy page with a pink heart, a question for Sruthi, a loving sign-off, and Yes and No choices.</desc>
+<rect width="960" height="1486" fill="#2b0b1a"/>
+<rect width="960" height="74" fill="#000"/>
+<text x="28" y="43" fill="#f5f2f3" font-family="Arial,sans-serif" font-size="24" font-weight="700">A question for Sruthi</text>
+<path d="M480 616 C455 580 421 594 425 626 C429 650 459 677 480 700 C501 677 531 650 535 626 C539 594 505 580 480 616Z" fill="#f45b92"/>
+<text x="480" y="774" text-anchor="middle" fill="#f8eaf0" font-family="Georgia,serif" font-size="52" font-weight="700">A question</text>
+<text x="480" y="832" text-anchor="middle" fill="#f8eaf0" font-family="Georgia,serif" font-size="52" font-weight="700">for Sruthi</text>
+<text x="480" y="914" text-anchor="middle" fill="#e9d3dc" font-family="Arial,sans-serif" font-size="18" font-weight="700">With all my love, Sachu</text>
+<rect x="365" y="952" width="112" height="57" rx="29" fill="#f45b92"/>
+<text x="421" y="988" text-anchor="middle" fill="#2b0b1a" font-family="Arial,sans-serif" font-size="18" font-weight="700">Yes</text>
+<rect x="491" y="952" width="104" height="57" rx="29" fill="none" stroke="#e34c8b" stroke-width="3"/>
+<text x="543" y="988" text-anchor="middle" fill="#f8eaf0" font-family="Arial,sans-serif" font-size="18" font-weight="700">No</text>
+</svg>
