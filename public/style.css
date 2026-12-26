@@ -35,3 +35,29 @@
 .final-screen .response{position:absolute;top:68.3%;left:8%;width:84%;text-align:center;color:#f8eaf0;font-size:.82rem;text-shadow:0 1px 5px #210a17;min-height:22px}
 .final-screen .privacy-note{max-width:340px;text-align:center;font-size:.68rem;color:#bd96a8;line-height:1.5;margin:4px 18px 0}
 @media(prefers-reduced-motion:reduce){.final-art{transition:none}}
+
+
+/* Page-by-page reading: retain the original scene styling, replace document scrolling with Next navigation. */
+html,body{height:100%;overflow:hidden}
+.scene{display:none;min-height:100svh;height:100svh;overflow-y:auto;overscroll-behavior:contain}
+.scene.active-page{display:flex}
+.final-screen{display:none;min-height:100svh;height:100svh;overflow:hidden}
+.final-screen.active-page{display:flex}
+.page-next{margin-top:26px;flex-shrink:0}
+.page-next.hidden{display:none!important}
+.letter-scene{gap:0}
+.envelope{width:min(78vw,330px);height:min(54vw,215px);margin:24px auto 12px}
+.mail-label{position:absolute;z-index:7;left:0;right:0;top:76%;color:#fff1f5;font:700 clamp(.62rem,2.8vw,.82rem) "DM Sans",sans-serif;letter-spacing:.16em;text-shadow:0 2px 4px #71304c;text-align:center;pointer-events:none}
+.envelope.open .mail-label{opacity:0;transition:opacity .3s}
+.paper-message{max-height:48svh;overflow-y:auto;text-align:left;overscroll-behavior:contain;font:500 clamp(.96rem,3.5vw,1.12rem)/1.72 "Playfair Display",serif;padding:22px 23px;margin:18px auto 0}
+.paper-message p{margin:0 0 14px}
+.paper-message p:last-child{margin-bottom:0}
+.paper-message strong{font-weight:700}
+.paper-message .malayalam-line{font-family:"Caveat","Playfair Display",serif;font-size:1.22em;line-height:1.55;color:#87445f;margin-top:20px}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:12}
+.confetti span{position:absolute;top:45%;left:50%;color:#ffb1cb;text-shadow:0 2px 8px #f45b9a66;animation:letterPop 1.75s cubic-bezier(.12,.72,.22,1) forwards}
+@keyframes letterPop{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--burst-x),var(--burst-y)) scale(1.2) rotate(420deg)}}
+.final-art{width:min(100%,640px);padding:16px}
+.final-art img{filter:drop-shadow(0 16px 36px #08020866)}
+@media(max-height:720px){.paper-message{max-height:43svh;padding:17px 19px;font-size:.92rem}.letter-scene{padding-top:34px;padding-bottom:24px}.envelope{margin:12px auto 6px}.tap-hint{margin:6px 0}}
+@media(prefers-reduced-motion:reduce){.confetti span{animation:none!important;display:none}}
