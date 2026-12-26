@@ -13,7 +13,7 @@
 <body>
   <div class="progress" id="progress"></div>
   <main>
-    <section class="scene door-scene" id="doorScene">
+    <section class="scene door-scene active-page" id="doorScene">
       <div class="door-wrap" id="door" role="button" tabindex="0" aria-label="Open the door">
         <div class="door-frame"><div class="door-panel">
           <div class="door-knob"></div><span class="door-script">a little note</span>
@@ -27,23 +27,32 @@
       <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
       <h1 class="intro-title">HEY SRUTHI<span class="pink">,</span></h1>
       <div class="type-reveal" id="introText"></div>
-      <button class="scroll-cue" data-next="envelopeSection">SCROLL A LITTLE <span>↓</span></button>
+      <button class="scroll-cue page-next hidden" data-next="envelopeSection">NEXT <span>→</span></button>
     </section>
 
     <section class="scene letter-scene" id="envelopeSection">
       <div class="section-kicker">A NOTE, JUST FOR YOU</div>
       <h2>Something from the heart</h2>
-      <button class="envelope" id="envelope" aria-label="Open the envelope">
-        <span class="envelope-back"></span><span class="letter-paper"><span class="paper-lines">A little note for you</span></span>
-        <span class="envelope-front"></span><span class="envelope-flap"></span>
+      <button class="envelope" id="envelope" aria-label="Open the letter for Sruthi">
+        <span class="envelope-back"></span>
+        <span class="letter-paper"><span class="paper-lines">A little note for you</span></span>
+        <span class="envelope-front"></span>
+        <span class="envelope-flap"></span>
         <span class="wax">♥</span>
+        <span class="mail-label">A LETTER FOR SRUTHI</span>
       </button>
-      <p class="tap-hint" id="envelopeHint">Tap the envelope to open it</p>
-      <article class="paper-message" id="paperMessage">
-        <p>You make my ordinary days special, and your smile means more to me than words can express. I don't want just a moment with you; I want a lifetime of memories.</p>
-        <span class="signature">— Sachu</span>
+      <p class="tap-hint" id="envelopeHint">Tap the letter to open it</p>
+      <article class="paper-message" id="paperMessage" aria-live="polite">
+        <p><strong>Dear Sruthi ❤️,</strong></p>
+        <p>I don't know how to explain what makes you special, but there's something about you that makes me smile without even trying.</p>
+        <p>Maybe it's your smile, your way of talking, or simply the way you are. I don't know when it happened, but slowly, you became someone I look forward to seeing and talking to.</p>
+        <p>I don't want to make big promises or use fancy words. I just want you to know that you are special to me. Every little conversation with you means more than you probably realise.</p>
+        <p>I don't know what you think about me, and I don't want to make you feel pressured. I just wanted to be honest about my feelings.</p>
+        <p><strong>If I could make one wish, it would be to get a chance to know you a little more. ❤️</strong></p>
+        <p>With a little hope,<br><strong>Someone who secretly admires you. ❤️</strong></p>
+        <p class="malayalam-line">"Ithuvare kandittulla pala mukhangalilum, ente manassil ninnupoya oru mukham undenkil athu nintethaanu, 🤍"</p>
       </article>
-      <button class="scroll-cue" data-next="lockedSection">KEEP GOING <span>↓</span></button>
+      <button class="scroll-cue page-next hidden" id="envelopeNext" data-next="lockedSection">NEXT <span>→</span></button>
     </section>
 
     <section class="scene locked-scene" id="lockedSection">
@@ -59,7 +68,7 @@
         <p>I don't know what the future holds, but i know one thing for sure being with you are the most happies moments ever happend in my life</p>
         <span class="signature">With care, Sachu</span>
       </article>
-      <button class="scroll-cue" data-next="musicSection">THERE'S MORE <span>↓</span></button>
+      <button class="scroll-cue page-next hidden" id="lockedNext" data-next="musicSection">NEXT <span>→</span></button>
     </section>
 
     <section class="scene music-scene" id="musicSection">
@@ -70,14 +79,14 @@
         <span class="music-box-label">OPEN ME</span>
       </button>
       <div class="typed-letter" id="typedLetter" aria-live="polite"></div>
-      <button class="scroll-cue" data-next="lastSection">ONE LAST STEP <span>↓</span></button>
+      <button class="scroll-cue page-next hidden" id="musicNext" data-next="lastSection">NEXT <span>→</span></button>
     </section>
 
     <section class="scene last-scene" id="lastSection">
       <div class="section-kicker">WHEN YOU'RE READY</div>
       <h2 class="last-heading">THE LAST ONE</h2>
       <p class="last-copy">A final page, with one question.</p>
-      <button class="last-button" id="lastButton">THE LAST ONE <span>↗</span></button>
+      <button class="last-button page-next" id="lastButton" data-next="finalScreen">NEXT <span>→</span></button>
     </section>
 
     <section class="final-screen hidden" id="finalScreen">
@@ -95,12 +104,9 @@
         <p class="book-caption">A little something, from Sachu</p>
       </div>
       <div class="final-art" id="finalArt">
-        <img src="/final-art.svg?v=20261225-1" alt="WILL YOU MARRY ME? with Yes and No choices">
-        <button id="yesButton" class="art-choice art-yes" aria-label="Yes"></button>
-        <button id="noButton" class="art-choice art-no" aria-label="No"></button>
-        <p class="response" id="response" aria-live="polite"></p>
+        <img src="/final-art.svg?v=20261226-1" alt="I wanna start the FIRST MOMENT Of this year with YOU">
       </div>
-      <p class="privacy-note">Your choice is sent to this website so the sender can receive your answer.</p>
+      
       <div class="confetti" id="confetti" aria-hidden="true"></div>
     </section>
   </main>
