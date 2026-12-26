@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1486" role="img" aria-labelledby="title desc">
-<title id="title">WILL YOU MARRY ME?</title><desc id="desc">A dark burgundy page with a pink heart, the question WILL YOU MARRY ME?, a loving sign-off, and Yes and No choices.</desc>
-<rect width="960" height="1486" fill="#2b0b1a"/>
-<rect width="960" height="74" fill="#000"/>
-<text x="28" y="43" fill="#f5f2f3" font-family="Arial,sans-serif" font-size="24" font-weight="700">WILL YOU MARRY ME?</text>
-<path d="M480 616 C455 580 421 594 425 626 C429 650 459 677 480 700 C501 677 531 650 535 626 C539 594 505 580 480 616Z" fill="#f45b92"/>
-<text x="480" y="774" text-anchor="middle" fill="#f8eaf0" font-family="Georgia,serif" font-size="52" font-weight="700">WILL YOU MARRY</text>
-<text x="480" y="832" text-anchor="middle" fill="#f8eaf0" font-family="Georgia,serif" font-size="52" font-weight="700">ME?</text>
-<text x="480" y="914" text-anchor="middle" fill="#e9d3dc" font-family="Arial,sans-serif" font-size="18" font-weight="700">With all my love, Sachu</text>
-<rect x="365" y="952" width="112" height="57" rx="29" fill="#f45b92"/>
-<text x="421" y="988" text-anchor="middle" fill="#2b0b1a" font-family="Arial,sans-serif" font-size="18" font-weight="700">Yes</text>
-<rect x="491" y="952" width="104" height="57" rx="29" fill="none" stroke="#e34c8b" stroke-width="3"/>
-<text x="543" y="988" text-anchor="middle" fill="#f8eaf0" font-family="Arial,sans-serif" font-size="18" font-weight="700">No</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1180" role="img" aria-labelledby="title desc">
+<title id="title">I wanna start the FIRST MOMENT Of this year with YOU</title>
+<desc id="desc">A warm burgundy keepsake page with the words I wanna start the FIRST MOMENT Of this year with YOU. FIRST MOMENT and YOU are bold.</desc>
+<defs><radialGradient id="bg"><stop offset="0" stop-color="#4b1934"/><stop offset="1" stop-color="#210a17"/></radialGradient></defs>
+<rect width="960" height="1180" fill="url(#bg)"/>
+<rect x="38" y="38" width="884" height="1104" rx="18" fill="none" stroke="#d994af" stroke-opacity=".55" stroke-width="2"/>
+<path d="M480 300 C445 254 385 270 392 325 C399 365 452 407 480 435 C508 407 561 365 568 325 C575 270 515 254 480 300Z" fill="#f45b92"/>
+<text x="480" y="565" text-anchor="middle" fill="#f8eaf0" font-family="Georgia,serif" font-size="54">I wanna start the</text>
+<text x="480" y="650" text-anchor="middle" fill="#f8eaf0" font-family="Georgia,serif" font-size="68" font-weight="700">FIRST MOMENT</text>
+<text x="480" y="735" text-anchor="middle" fill="#f8eaf0" font-family="Georgia,serif" font-size="54">Of this year with</text>
+<text x="480" y="835" text-anchor="middle" fill="#f45b92" font-family="Georgia,serif" font-size="82" font-weight="700">YOU</text>
+<path d="M360 930 Q480 980 600 930" fill="none" stroke="#d994af" stroke-width="2" stroke-linecap="round"/>
+<text x="480" y="1010" text-anchor="middle" fill="#e9c8d5" font-family="Georgia,serif" font-size="25">A little note, with care ♥</text>
 </svg>
