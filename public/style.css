@@ -61,3 +61,12 @@ html,body{height:100%;overflow:hidden}
 .final-art img{filter:drop-shadow(0 16px 36px #08020866)}
 @media(max-height:720px){.paper-message{max-height:43svh;padding:17px 19px;font-size:.92rem}.letter-scene{padding-top:34px;padding-bottom:24px}.envelope{margin:12px auto 6px}.tap-hint{margin:6px 0}}
 @media(prefers-reduced-motion:reduce){.confetti span{animation:none!important;display:none}}
+
+
+/* Dedicated final letter page */
+.final-letter-scene{background:radial-gradient(ellipse at center,#4a1933,#210a17 72%);gap:0}
+.final-letter-scene .paper-message{max-height:62svh;margin:18px auto 8px;opacity:0;transform:translateY(24px) scale(.98);pointer-events:none}
+.final-letter-scene .paper-message.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.final-letter-scene .final-envelope{margin:20px auto 10px}
+.final-letter-scene .confetti{position:absolute;inset:0;z-index:12;pointer-events:none;overflow:hidden}
+@media(max-height:720px){.final-letter-scene .paper-message{max-height:55svh;padding:17px 19px;font-size:.92rem}}
