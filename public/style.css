@@ -74,3 +74,9 @@ html,body{height:100%;overflow:hidden}
 
 /* Supporting note beneath the dedicated final-letter heading */
 .final-letter-intro{max-width:620px;width:min(92%,620px);margin:0 auto 12px;color:#f0cbd9;font:500 clamp(1rem,3.6vw,1.2rem)/1.75 "Playfair Display",serif;text-align:center}
+
+
+/* Keep the final-page navigation visible on short and tablet-sized screens. */
+#finalLetterNext{position:absolute;z-index:20;left:50%;bottom:14px;transform:translateX(-50%);margin:0;padding:12px 22px;border:1px solid #e8a6bf;border-radius:999px;background:#351126ee;color:#ffe8f0;white-space:nowrap}
+.final-screen .final-art{height:calc(100svh - 105px);max-height:calc(100svh - 105px);display:flex;align-items:center;justify-content:center;width:min(100%,640px);padding:12px}
+.final-screen .final-art img{height:100%;width:auto;max-width:100%;object-fit:contain}
