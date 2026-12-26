@@ -70,3 +70,7 @@ html,body{height:100%;overflow:hidden}
 .final-letter-scene .final-envelope{margin:20px auto 10px}
 .final-letter-scene .confetti{position:absolute;inset:0;z-index:12;pointer-events:none;overflow:hidden}
 @media(max-height:720px){.final-letter-scene .paper-message{max-height:55svh;padding:17px 19px;font-size:.92rem}}
+
+
+/* Supporting note beneath the dedicated final-letter heading */
+.final-letter-intro{max-width:620px;width:min(92%,620px);margin:0 auto 12px;color:#f0cbd9;font:500 clamp(1rem,3.6vw,1.2rem)/1.75 "Playfair Display",serif;text-align:center}
