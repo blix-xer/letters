@@ -50,14 +50,15 @@ document.querySelectorAll("[data-next]").forEach(btn => btn.addEventListener("cl
     setTimeout(() => {
       stage?.classList.add("dismissed");
       $("finalArt")?.classList.add("revealed");
+      $("finalLetterNext")?.classList.remove("hidden");
     }, 2050);
     return;
   }
   showPage(target);
 }));
 
-function makePopperBurst() {
-  const layer = $("confetti");
+function makePopperBurst(layerId = "confetti") {
+  const layer = $(layerId);
   if (!layer) return;
   const symbols = ["✦", "♥", "✧", "♡", "✿"];
   for (let i = 0; i < 64; i++) {
@@ -73,23 +74,36 @@ function makePopperBurst() {
     setTimeout(() => bit.remove(), 2300);
   }
   try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (AudioContextClass) {
-      const audio = new AudioContextClass();
-      const oscillator = audio.createOscillator();
-      const gain = audio.createGain();
-      oscillator.type = "triangle";
-      oscillator.frequency.setValueAtTime(520, audio.currentTime);
-      oscillator.frequency.exponentialRampToValueAtTime(110, audio.currentTime + 0.16);
-      gain.gain.setValueAtTime(0.0001, audio.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.12, audio.currentTime + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.2);
-      oscillator.connect(gain);
-      gain.connect(audio.destination);
-      oscillator.start();
-      oscillator.stop(audio.currentTime + 0.21);
-      oscillator.onended = () => audio.close();
+    // Build and play a short, soft WAV pop (not a loud synthesized tone).
+    const sampleRate = 22050;
+    const duration = 0.22;
+    const count = Math.floor(sampleRate * duration);
+    const wav = new ArrayBuffer(44 + count * 2);
+    const view = new DataView(wav);
+    const write = (offset, value) => {
+      for (let i = 0; i < value.length; i++) view.setUint8(offset + i, value.charCodeAt(i));
+    };
+    write(0, "RIFF"); view.setUint32(4, 36 + count * 2, true);
+    write(8, "WAVE"); write(12, "fmt "); view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+    write(36, "data"); view.setUint32(40, count * 2, true);
+    let seed = 17;
+    for (let i = 0; i < count; i++) {
+      const t = i / sampleRate;
+      seed = (seed * 16807) % 2147483647;
+      const noise = (seed / 1073741823.5) - 1;
+      const envelope = Math.exp(-t * 25);
+      const transient = Math.exp(-t * 82);
+      const sample = Math.tanh((0.28 * Math.sin(2 * Math.PI * (118 - 32 * t) * t) * envelope + 0.075 * noise * transient) * 1.4) * 0.42;
+      view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, sample)) * 32767, true);
     }
+    const soundUrl = URL.createObjectURL(new Blob([wav], { type: "audio/wav" }));
+    const pop = new Audio(soundUrl);
+    pop.volume = 0.32;
+    pop.play().catch(() => {});
+    pop.addEventListener("ended", () => URL.revokeObjectURL(soundUrl), { once: true });
   } catch {}
 }
 
@@ -99,7 +113,6 @@ $("envelope").addEventListener("click", () => {
   env.classList.add("open");
   $("paperMessage").classList.add("show");
   $("envelopeHint").textContent = "A little message, just for you";
-  makePopperBurst();
   $("envelopeNext").classList.remove("hidden");
 });
 
@@ -134,4 +147,16 @@ window.addEventListener("keydown", e => {
     const active = document.querySelector(".active-page [data-next]");
     if (active && !active.classList.contains("hidden")) active.click();
   }
+});
+
+
+$("finalLetterNext")?.addEventListener("click", () => showPage("finalLetterPage"));
+
+$("finalEnvelope")?.addEventListener("click", () => {
+  const env = $("finalEnvelope");
+  if (env.classList.contains("open")) return;
+  env.classList.add("open");
+  $("paperMessage")?.classList.add("show");
+  $("finalEnvelopeHint").textContent = "A little message, just for you";
+  makePopperBurst("finalLetterConfetti");
 });
