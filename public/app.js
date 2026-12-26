@@ -5,7 +5,7 @@ const pageIds = ["intro", "envelopeSection", "lockedSection", "musicSection", "l
 function showPage(id) {
   document.querySelectorAll(".scene, .final-screen").forEach(page => page.classList.remove("active-page"));
   const page = $(id);
-  if (page) page.classList.add("active-page");
+  if (page) { page.classList.remove("hidden"); page.classList.add("active-page"); }
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
