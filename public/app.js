@@ -111,7 +111,6 @@ $("envelope").addEventListener("click", () => {
   const env = $("envelope");
   if (env.classList.contains("open")) return;
   env.classList.add("open");
-  $("paperMessage").classList.add("show");
   $("envelopeHint").textContent = "A little message, just for you";
   $("envelopeNext").classList.remove("hidden");
 });
@@ -150,7 +149,10 @@ window.addEventListener("keydown", e => {
 });
 
 
-$("finalLetterNext")?.addEventListener("click", () => showPage("finalLetterPage"));
+$("finalLetterNext")?.addEventListener("click", () => {
+  showPage("finalLetterPage");
+  $("finalLetterPage")?.classList.add("active-page");
+});
 
 $("finalEnvelope")?.addEventListener("click", () => {
   const env = $("finalEnvelope");
